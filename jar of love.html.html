@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Jar of Love 💞</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #4b2e83;
+            background: linear-gradient(135deg, #f3e8ff, #e9d5ff, #c084fc);
+            overflow: hidden;
+        }
+
+        /* 1. OPENING PAGE (Soft Beige) */
+        #openingPage {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #f5f5dc;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; z-index: 600;
+            flex-direction: column; cursor: pointer; transition: all 0.5s ease;
+        }
+        #openingPage h1 { font-size: 2rem; color: #8b4513; margin-bottom: 20px; }
+        #openingPage p { font-size: 1.2rem; color: #a0522d; font-weight: bold; }
+
+        /* 2. PASSWORD SCREEN (Green Shades) */
+        .password-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #2d6a4f, #52b788, #b7e4c7); /* Green Gradient */
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px; z-index: 500;
+        }
+        .password-screen h2 { text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .password-screen.shake { animation: shake 0.5s; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        .password-screen input { padding: 12px; border: none; border-radius: 25px; margin-top: 15px; width: 220px; text-align: center; font-size: 1rem; color: #1b4332; }
+        .password-screen button { margin-top: 15px; padding: 10px 25px; border: none; border-radius: 25px; background: #1b4332; color: white; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .password-screen button:hover { background: #081c15; }
+        .error-message { margin-top: 15px; font-weight: bold; color: #ffadad; white-space: pre-line; }
+        .hint-text { margin-top: 10px; color: #ffffa1; font-style: italic; font-size: 0.9rem; font-weight: bold; }
+
+        /* 3. JAR PAGE (Body Background) */
+        .jar-container { position: relative; width: 360px; height: 500px; cursor: pointer; transition: all 0.3s ease; }
+        .jar-container:hover { transform: scale(1.05) rotate(2deg); }
+        .jar {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 270px; height: 380px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+            border-radius: 30px 30px 100px 100px; overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 2px solid white;
+        }
+        .jar-lid { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); width: 300px; height: 60px; background: linear-gradient(180deg, #9d4edd, #7b2cbf, #5a189a); border-radius: 12px; }
+        .jar-label { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); background: #faf5ff; padding: 15px; border-radius: 10px; text-align: center; }
+        .paper-slips { position: absolute; bottom: 30px; width: 100%; height: 250px; }
+
+        .paper {
+            position: absolute; width: 40px; height: 40px; cursor: pointer;
+            clip-path: polygon(50% 0%, 61% 12%, 75% 12%, 85% 25%, 85% 38%, 75% 55%, 50% 75%, 25% 55%, 15% 38%, 15% 25%, 25% 12%, 39% 12%);
+        }
+
+        .floating-paper { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 320px; background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); opacity: 0; transition: .4s ease; z-index: 100; }
+        .floating-paper.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        .number { font-size: 2rem; font-weight: bold; background: linear-gradient(135deg, #7b2cbf, #9d4edd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; }
+        .close-float { position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+        .counter { position: fixed; bottom: 20px; right: 20px; background: white; padding: 10px 20px; border-radius: 30px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* 4. FINAL LETTER PAGE (Soft Rose Pink) */
+        #endingPage {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #fff0f5;
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000; padding: 20px;
+        }
+        .letter {
+            background: white; padding: 35px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 450px;
+            border: 2px dashed #ffb6c1; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="openingPage" onclick="openPasswordScreen()">
+    <h1> 🌸 I have something for you baby 🌸</h1>
+    <p>Click Here 🌹</p>
+</div>
+
+<div class="password-screen" id="passwordScreen">
+    <h2>💜 Enter Password 💜</h2>
+    <input type="text" id="passwordInput" placeholder="you know it 🤫">
+    <button onclick="checkPassword()">Unlock</button>
+    <div class="error-message" id="errorMessage"></div>
+    <div id="hintMessage" class="hint-text"></div>
+</div>
+
+<h1 style="margin-bottom: 10px;"> Jar Of Love </h1>
+<i style="margin-bottom: 30px;"> All My Love Just For My Babbbyy 😚 </i>
+
+<div class="jar-container" onclick="pickPaper()">
+    <div class="jar-lid"></div>
+    <div class="jar">
+        <div class="paper-slips" id="paperSlips"></div>
+        <div class="jar-label"><h3>Open Me</h3></div>
+    </div>
+</div>
+
+<div class="floating-paper" id="floatingPaper">
+    <button class="close-float" onclick="closeFloating()">✕</button>
+    <div class="number" id="paperNumber"></div>
+    <div id="paperText" style="line-height: 1.5; color: #444;"></div>
+</div>
+
+<div class="counter">Notes: <span id="pickedCount">0</span> / <span id="totalCount">50</span></div>
+
+<div id="endingPage">
+    <div class="letter">
+        <h2 style="color: #d02090; margin-bottom: 20px;">To My Small Babbee 💌</h2>
+        <p id="finalMessage" style="line-height: 1.8; color: #444; font-size: 1.1rem;"></p>
+        <p style="font-weight: bold; color: #c71585; margin-top: 25px; font-size: 1.2rem;"> Your Nooruu ✨</p>
+    </div>
+</div>
+
+<script>
+// ... Same logic as before with the Green theme integrated ...
+const reasons = [
+    "You make me smile every day 🥰", "You are the reason I believe in love ❤", "You always know how to cheer me up 🌈",
+    "The way you always protect me 🫠 ", "You support me no matter what 🫂", "Your tight hugssss 😫", "Neck kissseeee 💋",
+    "You are kind to everyone 🌸", "You forgive me everytime 😇", "You make ordinary moments extraordinary ✨",
+    "You believe in me when I doubt myself 🌟", "You make every goodbye hard 🥺", "You remember tiny details about me ❣️ ",
+    "You make me feel safe 🕊️", "How you apologize even when you are not wrong 😂 ", "You accept me just the way I am 💫",
+    "You’re understanding 🌙 ", "You never let anyone hurt me 🎀 ", "Your fight for me 🙈", "You make me feel I'm the only girl in the whole world 😚",
+    "Your honesty 💞", "Your VEINS 🤌🏻", "Your sleepyyyy voicee 🫢", "You know me more than myself 🥂", "You try your best to make me smile 🫶",
+    "You don't judge me 🫀 ", "You immediately apologize after a fight 🌟", "Your clinginess 🤱🏻 ", "Your biceps 💪🏽", "Your Adams apple 👌🏻 ",
+    "Your lips 🫦 ", "You’re clever (but dimag use nhi karte sahi jagha pe) 👨🏻‍⚕️", "Your Loyalty (top tier) ⚡ ", "You always make time for me ⏰",
+    "You constantly tell me how much u love me 💝", "Your smell 😋 ", " Your height (hug karne ke liye perfect)🤗",
+    " The face u make when u get jealous 😅 ", " Your cute nicknames for me 🦋 ", "Your dressing sense 🔥",
+    "The way u look at me when I am not looking at u 👀 ", "The softness of your lips against my body👩‍❤️‍💋‍👨 ",
+    "The way you feel when we cuddle(choote baby jaise) 🤭", " Your breath on my neck 😫 ", "How sometimes you can just read my mind 😲 ",
+    "Your dumbness 🐼 ", " The way you feel shy everywhere 🐣", "You never leave me ♾️", " You never let me feel replaceable 🌈",
+    "You are patient with me 🪷", "You know my fears but never made me feel weak 🪐"
+];
+
+function openPasswordScreen(){
+    document.getElementById("openingPage").style.display="none";
+    document.getElementById("passwordScreen").style.display="flex";
+}
+
+const correctPassword = "nooru khushaal";
+let wrongCount = 0;
+const errorMessages = ["WRONG 😏 ", " Again Wrong 😊", "Khushaal ake password nhi ara 😡."];
+const passwordHint = "Hint lelo tum dumbo baccha: It's ME + YOU ❤";
+
+function checkPassword(){
+    const input = document.getElementById("passwordInput").value.toLowerCase();
+    const error = document.getElementById("errorMessage");
+    const hint = document.getElementById("hintMessage");
+    const screen = document.getElementById("passwordScreen");
+
+    if(input === correctPassword){
+        screen.style.display="none";
+    } else {
+        wrongCount++;
+        error.textContent = errorMessages[(wrongCount - 1) % errorMessages.length];
+        if(wrongCount >= 2){ hint.textContent = passwordHint; }
+        if(wrongCount % 3 === 0){
+            screen.classList.add("shake");
+            setTimeout(()=> screen.classList.remove("shake"), 500);
+        }
+    }
+}
+
+let picked=[];
+let autoCloseTimer=null;
+
+function init(){
+    const container=document.getElementById("paperSlips");
+    const colors=['#e0aaff','#c77dff','#b5179e','#9d4edd','#d0bdf4','#f3e8ff','#f5d0fe','#fde2ff','#ffc6ff','#ffb3ff'];
+    for(let i=0; i<reasons.length; i++){
+        const paper=document.createElement("div");
+        paper.className="paper";
+        paper.style.background=colors[i % colors.length];
+        paper.style.left=(20 + Math.random() * 200)+"px";
+        paper.style.bottom=(Math.random() * 200)+"px";
+        paper.style.transform=`rotate(${Math.random()*360}deg)`;
+        container.appendChild(paper);
+    }
+    document.getElementById("totalCount").textContent = reasons.length;
+}
+
+function pickPaper(){
+    const available=reasons.map((_,i)=>i).filter(i=>!picked.includes(i));
+    if(available.length===0) { showEnding(); return; }
+
+    const random=available[Math.floor(Math.random()*available.length)];
+    picked.push(random);
+
+    document.getElementById("paperNumber").textContent=random+1;
+    document.getElementById("paperText").textContent=reasons[random];
+    document.getElementById("floatingPaper").classList.add("show");
+    document.getElementById("pickedCount").textContent=picked.length;
+
+    if(picked.length === reasons.length) setTimeout(showEnding, 2500);
+}
+
+function closeFloating(){ document.getElementById("floatingPaper").classList.remove("show"); }
+
+function showEnding(){
+    document.getElementById("endingPage").style.display = "flex";
+    const msg = " Babbee my love for you is infinite even though you make me cry a loottt I Love You unconditionally!! Lovveee Yoouuuu Alwayyss!"; 
+    document.getElementById("finalMessage").textContent = msg;
+}
+
+init();
+</script>
+</body>
+</html>
